@@ -2,7 +2,7 @@
 name = "create2"
 version = "0.0.2"
 authors = ["Matt Garnett <crates@garnett.dev>"]
-edition = "2018"
+edition = "2024"
 license = "MIT/Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/lightclient/create2"
@@ -12,5 +12,5 @@ A library for calculating the address of contracts deployed via CREATE2.
 keywords = ["create2", "evm", "ethereum"]
 
 [dependencies]
-sha3 = "0.8.2"
-hex = "0.4.2"
+sha3 = "0.12.0"
+hex = "0.4.3"

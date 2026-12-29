@@ -5,10 +5,10 @@ use sha3::{Digest, Keccak256};
 /// This implements the following formula https://eips.ethereum.org/EIPS/eip-1014
 pub fn calc_addr(address: &[u8; 20], salt: &[u8; 32], init_code: &[u8]) -> [u8; 20] {
     let mut hasher = Keccak256::new();
-    hasher.input(init_code);
+    hasher.update(init_code);
 
     let mut code_hash = [0; 32];
-    code_hash.copy_from_slice(&hasher.result());
+    code_hash.copy_from_slice(&hasher.finalize());
     calc_addr_with_hash(address, salt, &code_hash)
 }
 
@@ -21,10 +21,10 @@ pub fn calc_addr_with_hash(address: &[u8; 20], salt: &[u8; 32], code_hash: &[u8;
     buf[53..85].copy_from_slice(code_hash);
 
     let mut hasher = Keccak256::new();
-    hasher.input(&buf[..]);
+    hasher.update(&buf[..]);
 
     let mut ret = [0; 20];
-    ret.copy_from_slice(&hasher.result()[12..32]);
+    ret.copy_from_slice(&hasher.finalize()[12..32]);
     ret
 }
 
